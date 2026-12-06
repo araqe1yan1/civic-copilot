@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0F172A"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CIVIC 2017 • OBD2 COPILOT"
+            android:textColor="#38BDF8"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="#1E293B"
+            android:padding="12dp"
+            android:text="Статус: Не подключено. Включите зажигание и подключите ELM327 в настройках Bluetooth."
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="#0284C7"
+            android:text="ПОДКЛЮЧИТЬСЯ К ELM327"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#1E293B"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvRpmSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Обороты: 0 об/мин  |  Скорость: 0 км/ч"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvTempVolt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="ОЖ: -- °C  |  Напряжение АКБ: -- В"
+                android:textColor="#34D399"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvFuelTrims"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Топливные коррекции: STFT --% | LTFT --%"
+                android:textColor="#FBBF24"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="АВТОМАТИЗАЦИЯ В САЛОНЕ"
+            android:textColor="#94A3B8"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Switch
+            android:id="@+id/swAutoMute"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:checked="true"
+            android:text="Приглушать музыку при парковке (менее 6 км/ч)"
+            android:textColor="#F8FAFC" />
+
+        <Switch
+            android:id="@+id/swWarmupVoice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:checked="true"
+            android:text="Голосом сообщить о прогреве мотора (68 °C)"
+            android:textColor="#F8FAFC" />
+
+        <Button
+            android:id="@+id/btnCheckCar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="18dp"
+            android:backgroundTint="#059669"
+            android:text="ПРОВЕРИТЬ ОШИБКИ, VIN И СБРОС ЭБУ"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvDiagLog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="#020617"
+            android:fontFamily="monospace"
+            android:padding="12dp"
+            android:text="Лог диагностики появится здесь..."
+            android:textColor="#38BDF8"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>
