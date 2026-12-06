@@ -21,19 +21,18 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Accept SDK licenses & install platform/build-tools
+      - name: Accept Android SDK licenses
         run: |
           yes | /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk --licenses >/dev/null || true
-          /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Install Gradle & generate wrapper
+      - name: Build Debug APK
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq gradle
-          gradle wrapper --gradle-version 8.7 --distribution-type bin
+          gradle wrapper --gradle-version 8.2 --distribution-type bin
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --info
 
       - name: Upload APK artifact
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: civic-copilot-apk
